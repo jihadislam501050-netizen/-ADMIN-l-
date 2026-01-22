@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>〖ADMIN〗𝐙𝙸𝙷𝙰𝙳 𝙱𝚁𝙰𝙽𝙳 𝐕ɪᴩl༒꧂</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+    body {
+      min-height: 100vh;
+      background: #0a001f;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      background: rgba(20, 10, 50, 0.6);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 45px 30px;
+      width: 90%;
+      max-width: 380px;
+      border: 1px solid #444;
+      text-align: center;
+    }
+
+    .logo {
+      font-size: 2.1rem;
+      font-weight: bold;
+      margin-bottom: 30px;
+      color: #00eaff;
+    }
+
+    .subtitle {
+      font-size: 1.2rem;
+      margin-bottom: 35px;
+      color: #aaaaff;
+    }
+
+    input {
+      width: 100%;
+      padding: 16px;
+      font-size: 1.2rem;
+      text-align: center;
+      border: 1px solid #555;
+      border-radius: 10px;
+      background: #111133;
+      color: #00eaff;
+      margin-bottom: 25px;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #00eaff;
+    }
+
+    input::placeholder {
+      color: #8888ff;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 16px;
+      font-size: 1.25rem;
+      font-weight: bold;
+      background: #00eaff;
+      color: #000;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: #00ccff;
+    }
+
+    .btn.open {
+      background: #00ff88;
+    }
+
+    .error {
+      color: #ff6666;
+      font-size: 1rem;
+      margin-top: 15px;
+      display: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* হাইলাইটেড ওপেন টেক্সট */
+    #openText {
+      margin-top: 30px;
+      font-size: 2.2rem;
+      font-weight: 900;
+      padding: 18px 30px;
+      border-radius: 15px;
+      background: linear-gradient(90deg, #00ff88, #00ffea, #ff00ff, #00ff88);
+      background-size: 300% 300%;
+      color: #000;
+      text-shadow: 0 0 15px #00ff88, 0 0 30px #00ffea;
+      cursor: pointer;
+      animation: pulseGlow 2.5s infinite alternate, gradientMove 6s infinite;
+      box-shadow: 0 0 40px rgba(0, 255, 136, 0.7), 0 0 80px rgba(0, 255, 234, 0.5);
+      transition: all 0.4s;
+    }
+
+    #openText:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 60px rgba(0, 255, 136, 1), 0 0 100px rgba(0, 255, 234, 0.8);
+    }
+
+    @keyframes pulseGlow {
+      from { opacity: 0.9; }
+      to { opacity: 1; }
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    #adContainer {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: #000;
+      z-index: 100;
+      display: none;
+    }
+
+    #adIframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    #closeAd {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: #ff4444;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      cursor: pointer;
+      z-index: 101;
+      opacity: 0.3;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    #closeAd.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #timerText {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: white;
+      font-size: 1.2rem;
+      background: rgba(0,0,0,0.6);
+      padding: 8px 20px;
+      border-radius: 10px;
+      z-index: 102;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- লগইন পেজ -->
+  <div class="container" id="loginPage">
+    <div class="logo">〖ADMIN〗𝐙𝙸𝙷𝙰𝙳 𝙱𝚁𝙰𝙽𝙳 𝐕ɪᴩl༒꧂</div>
+    <div class="subtitle">VIP ACCESS PANEL</div>
+
+    <form id="loginForm">
+      <input type="password" id="password" placeholder="পাসওয়ার্ড দিন" required autofocus>
+      <button type="submit" class="btn">লগইন</button>
+      <p class="error" id="errorMsg">ভুল পাসওয়ার্ড!</p>
+    </form>
+  </div>
+
+  <!-- লিংক পেজ -->
+  <div class="container hidden" id="linkPage">
+    <div class="logo">〖ADMIN〗𝐙𝙸𝙷𝙰𝙳 𝙱𝚁𝙰𝙽𝙳 𝐕ɪᴩl༒꧂</div>
+    <div class="subtitle">হ্যাক প্যানেল</div>
+
+    <button id="hackBtn" class="btn" onclick="handleHack()">ওপেন হ্যাক</button>
+    <p id="openText" class="hidden">
+      ওপেন
+    </p>
+  </div>
+
+  <!-- অ্যাড শো করার জন্য -->
+  <div id="adContainer">
+    <div id="timerText">অ্যাড বন্ধ করার জন্য <span id="countdown">15</span> সেকেন্ড অপেক্ষা করুন</div>
+    <button id="closeAd" onclick="hideAd()">✕</button>
+    <iframe id="adIframe" src="https://www.effectivegatecpm.com/p97vd6w2hg?key=ef991fb8cb704dd56803de4793fb7ff6" allowfullscreen></iframe>
+  </div>
+
+  <script>
+    const correctPass = "ZIHADVAI11";
+    let adCount = 0;
+    const maxAds = 3;
+    const waitTime = 15; // সেকেন্ড
+
+    // লগইন চেক
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const pass = document.getElementById("password").value.trim();
+
+      if (pass === correctPass) {
+        document.getElementById("loginPage").classList.add("hidden");
+        document.getElementById("linkPage").classList.remove("hidden");
+      } else {
+        document.getElementById("errorMsg").style.display = "block";
+      }
+    });
+
+    // হ্যাক বাটন হ্যান্ডেল
+    function handleHack() {
+      if (adCount < maxAds) {
+        showAd();
+        adCount++;
+      } else {
+        document.getElementById("hackBtn").classList.add("hidden");
+        document.getElementById("openText").classList.remove("hidden");
+      }
+    }
+
+    // অ্যাড ওপেন
+    function showAd() {
+      document.getElementById("adContainer").style.display = "block";
+      document.getElementById("closeAd").classList.remove("active");
+      document.getElementById("timerText").style.display = "block";
+
+      let timeLeft = waitTime;
+      document.getElementById("countdown").textContent = timeLeft;
+
+      const timer = setInterval(() => {
+        timeLeft--;
+        document.getElementById("countdown").textContent = timeLeft;
+
+        if (timeLeft <= 0) {
+          clearInterval(timer);
+          document.getElementById("closeAd").classList.add("active");
+          document.getElementById("timerText").style.display = "none";
+        }
+      }, 1000);
+    }
+
+    // অ্যাড ক্লোজ
+    function hideAd() {
+      document.getElementById("adContainer").style.display = "none";
+      document.getElementById("timerText").style.display = "none";
+
+      // ৩টা অ্যাড দেখা শেষ হলে "ওপেন" দেখাবে
+      if (adCount >= maxAds) {
+        document.getElementById("hackBtn").classList.add("hidden");
+        document.getElementById("openText").classList.remove("hidden");
+      }
+    }
+
+    // "ওপেন" ক্লিক করলে হ্যাক সাইট ওপেন
+    document.getElementById("openText").addEventListener("click", function() {
+      window.open("https://owner-raj-bhai-vip-hack.blogspot.com", "_blank");
+    });
+  </script>
+
+</body>
+</html>
